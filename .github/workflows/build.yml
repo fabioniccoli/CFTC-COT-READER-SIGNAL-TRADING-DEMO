@@ -29,16 +29,6 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Cache pacchetti Gradle
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('requirements.txt', 'flet.yml') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
-
       - name: Installa Flet e dipendenze
         run: |
           pip install -r requirements.txt
@@ -50,7 +40,7 @@ jobs:
 
       - name: Decodifica il Keystore dai Secrets
         run: |
-          echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > release-key.jks
+          echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > "${{ github.workspace }}/release-key.jks"
 
       - name: Compila e firma AAB con Flet
         env:
@@ -58,7 +48,7 @@ jobs:
         run: |
           flet build aab \
             --build-number ${{ github.run_number }} \
-            --android-signing-key-store release-key.jks \
+            --android-signing-key-store "${{ github.workspace }}/release-key.jks" \
             --android-signing-key-store-password "${{ secrets.KEY_STORE_PASSWORD }}" \
             --android-signing-key-password "${{ secrets.KEY_PASSWORD }}" \
             --android-signing-key-alias "${{ secrets.KEY_ALIAS }}"
