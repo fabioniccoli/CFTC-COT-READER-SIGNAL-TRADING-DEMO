@@ -667,7 +667,7 @@ def main(page: ft.Page):
         open_int_tip_text = ft.Text(t['open_int_tip'], size=12, color='white70', italic=True)
         open_int_tip_container = ft.Container(
             content=open_int_tip_text,
-            padding=10,
+            padding=12,
             border_radius=6,
             bgcolor='white10'
         )
@@ -686,7 +686,8 @@ def main(page: ft.Page):
             ft.Divider(height=15, color='white24'), 
             horizontal_scroll_view,
             ft.Container(height=15),
-            open_int_tip_container
+            open_int_tip_container,
+            ft.Container(height=120)
         )
         page.update()
         
@@ -700,6 +701,7 @@ def main(page: ft.Page):
 
 if __name__ == '__main__':
     ft.app(target=main)
+
 
 
 
