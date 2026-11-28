@@ -13,6 +13,7 @@ class PurePythonObfuscator(ast.NodeTransformer):
             'sorted', 'print', 'len', 'range', 'list', 'str', 'int', 'float', 
             'dict', 'set', 'tuple', 'open', 'super', 'Exception', 'True', 'False', 'None',
             'min', 'max', 'sum', 'abs', 'round', 'enumerate', 'zip', 'map', 'filter',
+            'format_cftc_date', 'fetch_cot_report_date', 'raw_val', 'ticker_query', 'report_date_str', 'updated_at_text'
 
             # Moduli e classi Java/Android per ID hardware
             'hashlib', 'jnius', 'autoclass', 'PythonActivity', 'SettingsSecure',
@@ -117,3 +118,4 @@ if __name__ == "__main__":
     in_file = sys.argv[1] if len(sys.argv) > 1 else "main.py"
     out_file = sys.argv[2] if len(sys.argv) > 2 else "main_protected.py"
     obfuscate_file(in_file, out_file)
+
