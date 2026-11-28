@@ -14,7 +14,7 @@ FIRESTORE_URL = f'https://firestore.googleapis.com/v1/projects/{FIREBASE_PROJECT
 
 TRANSLATIONS = {
     'Italiano': {
-        'privacy_btn': 'Informativa sulla Privacy'
+        'privacy_btn': 'Informativa sulla Privacy',
         'open_int_tip': 'Se vuoi visualizzare l\'open interest di ogni asset, clicca su "Indicators", poi "Standalone Studies", cerca "Open Interest" e infine clicca su "Apply".',
         'updated_at': 'Aggiornato al : ',
         'title': 'CFTC COT Analyzer',
@@ -55,7 +55,7 @@ TRANSLATIONS = {
         'net_error_btn': 'Riprova'
     },
     'English': {
-        'privacy_btn': 'Privacy Policy'
+        'privacy_btn': 'Privacy Policy',
         'open_int_tip': 'If you want to view the open interest for each asset, click on "Indicators", then "Standalone Studies", search for "Open Interest", and finally click "Apply".',
         'updated_at': 'Updated as of : ',
         'title': 'CFTC COT Analyzer',
@@ -96,7 +96,7 @@ TRANSLATIONS = {
         'net_error_btn': 'Retry'
     },
     'Español': {
-        'privacy_btn': 'Política de Privacidad'
+        'privacy_btn': 'Política de Privacidad',
         'open_int_tip': 'Si deseas ver el open interest de cada activo, haz clic en "Indicators", luego en "Standalone Studies", busca "Open Interest" y finalmente haz clic en "Apply".',
         'updated_at': 'Actualizado al : ',
         'title': 'CFTC COT Analyzer',
@@ -137,7 +137,7 @@ TRANSLATIONS = {
         'net_error_btn': 'Reintentar'
     },
     'Français': {
-        'privacy_btn': 'Politique de Confidentialité'
+        'privacy_btn': 'Politique de Confidentialité',
         'open_int_tip': 'Si vous souhaitez afficher l\'open interest de chaque actif, cliquez sur "Indicators", puis sur "Standalone Studies", recherchez "Open Interest" et enfin cliquez sur "Apply".',
         'updated_at': 'Mis à jour au : ',
         'title': 'CFTC COT Analyzer',
@@ -178,7 +178,7 @@ TRANSLATIONS = {
         'net_error_btn': 'Réessayer'
     },
     'Deutsch': {
-        'privacy_btn': 'Datenschutzerklärung'
+        'privacy_btn': 'Datenschutzerklärung',
         'open_int_tip': 'Wenn du das Open Interest für jedes Asset anzeigen möchtest, klicke auf "Indicators", dann auf "Standalone Studies", suche nach "Open Interest" und klicke schließlich auf "Apply".',
         'updated_at': 'Stand vom : ',
         'title': 'CFTC COT Analyzer',
