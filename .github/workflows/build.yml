@@ -33,11 +33,10 @@ jobs:
         run: |
           pip install -r requirements.txt
 
-      # Se nel tuo vecchio workflow eseguivi obfuscate.py prima della build,
-      # lascia questo step esattamente come lo avevi prima:
-      - name: Offusca codice (opzionale)
+      - name: Offusca codice sorgente
         run: |
-          python obfuscate.py main-pro.py main.py
+          python obfuscate.py main.py main_protected.py
+          cp main_protected.py main.py
 
       - name: Decodifica il Keystore dai Secrets
         run: |
@@ -48,6 +47,7 @@ jobs:
           FLET_CLI_NO_RICH_OUTPUT: "1"
         run: |
           flet build aab \
+            --build-number ${{ github.run_number }} \
             --android-signing-key-store release-key.jks \
             --android-signing-key-store-password "${{ secrets.KEY_STORE_PASSWORD }}" \
             --android-signing-key-password "${{ secrets.KEY_PASSWORD }}" \
@@ -55,6 +55,9 @@ jobs:
 
       - name: Carica artefatto AAB
         uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: build/aab/*.aab
         with:
           name: app-release-aab
           path: build/aab/*.aab
