@@ -1,4 +1,4 @@
-name: Build Flutter Signed AAB
+name: Build Signed AAB (Flet)
 
 on:
   push:
@@ -10,8 +10,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout codice
+      - name: Checkout del codice
         uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
@@ -24,21 +29,32 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Decodifica Keystore
-        run: echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > android/app/release-key.jks
+      - name: Installa Flet e dipendenze
+        run: |
+          pip install -r requirements.txt
 
-      - name: Installa dipendenze
-        run: flutter pub get
+      # Se nel tuo vecchio workflow eseguivi obfuscate.py prima della build,
+      # lascia questo step esattamente come lo avevi prima:
+      - name: Offusca codice (opzionale)
+        run: |
+          python obfuscate.py main-pro.py main.py
 
-      - name: Compila e firma AAB
+      - name: Decodifica il Keystore dai Secrets
+        run: |
+          echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > release-key.jks
+
+      - name: Compila e firma AAB con Flet
         env:
-          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: flutter build appbundle --release
+          FLET_CLI_NO_RICH_OUTPUT: "1"
+        run: |
+          flet build aab \
+            --android-signing-key-store release-key.jks \
+            --android-signing-key-store-password "${{ secrets.KEY_STORE_PASSWORD }}" \
+            --android-signing-key-password "${{ secrets.KEY_PASSWORD }}" \
+            --android-signing-key-alias "${{ secrets.KEY_ALIAS }}"
 
       - name: Carica artefatto AAB
         uses: actions/upload-artifact@v4
         with:
           name: app-release-aab
-          path: build/app/outputs/bundle/release/app-release.aab
+          path: build/aab/*.aab
