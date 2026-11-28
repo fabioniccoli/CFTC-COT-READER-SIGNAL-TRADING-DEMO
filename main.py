@@ -678,7 +678,12 @@ def main(page: ft.Page):
         )
         
         privacy_btn = ft.TextButton(
-            content=ft.Text(t['privacy_btn'], size=12, color='cyan', underline=True),
+            content=ft.Text(
+                t['privacy_btn'],
+                size=12,
+                color='cyan',
+                style=ft.TextStyle(decoration=ft.TextDecoration.UNDERLINE)
+            ),
             on_click=lambda e: page.launch_url('https://fabioniccoli.github.io/cot-reader-privacy/')
         )
 
