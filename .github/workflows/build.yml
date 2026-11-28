@@ -29,6 +29,16 @@ jobs:
         with:
           channel: 'stable'
 
+      - name: Cache pacchetti Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('requirements.txt', 'flet.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
       - name: Installa Flet e dipendenze
         run: |
           pip install -r requirements.txt
