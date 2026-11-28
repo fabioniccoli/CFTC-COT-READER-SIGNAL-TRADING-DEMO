@@ -1,8 +1,8 @@
-name: Build Android APK (Offuscato)
+name: Build Flutter Signed AAB
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -10,39 +10,35 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: 📥 Clona Repository
-      uses: actions/checkout@v4
+      - name: Checkout codice
+        uses: actions/checkout@v4
 
-    - name: 🐍 Configura Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.10'
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
 
-    - name: ☕ Configura Java JDK 17
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: '17'
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
 
-    - name: 📦 Installa la versione esatta dal progetto (Flet 0.28.3)
-      run: |
-        python -m pip install --upgrade pip
-        pip install flet==0.28.3 requests
-        pip install -r requirements.txt
+      - name: Decodifica Keystore
+        run: echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > android/app/release-key.jks
 
-    - name: 🔒 Esegui Offuscamento del Codice AST
-      run: |
-        python obfuscate.py main.py main_protected.py
-        # Sostituiamo il file principale con quello protetto prima della build
-        cp main_protected.py main.py
+      - name: Installa dipendenze
+        run: flutter pub get
 
-    - name: 🏗️ Compila Pacchetto Android con Flet
-      run: |
-        # Senza argomenti non riconosciuti, legge tutto da flet.yml
-        flet build apk
+      - name: Compila e firma AAB
+        env:
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: flutter build appbundle --release
 
-    - name: 🚀 Carica APK negli Artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: cftc-cot-analyzer-apk
-        path: build/apk/*.apk
+      - name: Carica artefatto AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
