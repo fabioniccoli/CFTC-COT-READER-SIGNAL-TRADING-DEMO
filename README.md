@@ -1,2 +1,2 @@
-# CFTC-COT-READER-SIGNAL-TRADING-DEMO
+# cot_reader_demo.abb
 lettura dei dati cftc
