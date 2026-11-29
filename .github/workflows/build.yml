@@ -38,9 +38,15 @@ jobs:
           python obfuscate.py main.py main_protected.py
           cp main_protected.py main.py
 
-      - name: Imposta minSdkVersion a 24
+      - name: Imposta minSdkVersion e nome pacchetto esatto
         run: |
           cat << 'EOF' > pyproject.toml
+          [project]
+          name = "abb"
+
+          [tool.flet]
+          org = "cot_reader_demo"
+
           [tool.flet.android]
           min_sdk_version = 24
           EOF
