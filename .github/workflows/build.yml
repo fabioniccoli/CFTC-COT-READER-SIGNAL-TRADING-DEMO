@@ -38,7 +38,7 @@ jobs:
           python obfuscate.py main.py main_protected.py
           cp main_protected.py main.py
 
-      - name: Imposta minSdkVersion e nome pacchetto
+      - name: Imposta SDK (min 24, target 36) e nome pacchetto
         run: |
           cat << 'EOF' > pyproject.toml
           [project]
@@ -50,6 +50,8 @@ jobs:
 
           [tool.flet.android]
           min_sdk_version = 24
+          target_sdk_version = 36
+          compile_sdk_version = 36
           EOF
 
       - name: Decodifica il Keystore dai Secrets
