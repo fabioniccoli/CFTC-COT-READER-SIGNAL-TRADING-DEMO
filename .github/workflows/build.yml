@@ -38,14 +38,15 @@ jobs:
           python obfuscate.py main.py main_protected.py
           cp main_protected.py main.py
 
-      - name: Imposta minSdkVersion e nome pacchetto esatto
+      - name: Imposta minSdkVersion e nome pacchetto
         run: |
           cat << 'EOF' > pyproject.toml
           [project]
-          name = "abb"
+          name = "cot_reader_demo"
 
           [tool.flet]
-          org = "cot_reader_demo"
+          org = "com"
+          product = "CFTC COT Analyzer Demo"
 
           [tool.flet.android]
           min_sdk_version = 24
@@ -60,6 +61,7 @@ jobs:
           FLET_CLI_NO_RICH_OUTPUT: "1"
         run: |
           flet build aab \
+            --org com \
             --project cot_reader_demo \
             --build-number ${{ github.run_number }} \
             --android-signing-key-store "${{ github.workspace }}/release-key.jks" \
