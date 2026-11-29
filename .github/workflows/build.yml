@@ -54,6 +54,7 @@ jobs:
           FLET_CLI_NO_RICH_OUTPUT: "1"
         run: |
           flet build aab \
+            --project cot_reader_demo \
             --build-number ${{ github.run_number }} \
             --android-signing-key-store "${{ github.workspace }}/release-key.jks" \
             --android-signing-key-store-password "${{ secrets.KEY_STORE_PASSWORD }}" \
